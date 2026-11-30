@@ -1,8 +1,10 @@
-import React from 'react';
 import './App.css';
 import CollectionsCarousel from "./CollectionsCarousel";
+import { Routes, Route } from 'react-router-dom';
+import Navbar from "./components/Navbar";
+import OurStory from "./pages/OurStory";
 
-function App() {
+function Home() {
   return (
     <div className="site-wrapper">
 
@@ -10,37 +12,7 @@ function App() {
               NAVBAR
       ===================================== */}
 
-      <header className="navbar">
-
-        <a href="#home" className="brand-logo">
-          <svg viewBox="0 0 100 45" aria-hidden="true">
-            <path d="M8 20 L50 2 L92 20" />
-          </svg>
-          <span>ART</span>
-          <span>HOME</span>
-        </a>
-
-        <nav className="nav-links">
-          <a href="#home" className="active">Home</a>
-          <a href="#collections">
-            Collections <span className="nav-arrow">⌄</span>
-          </a>
-          <a href="#story">Our Story</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div className="nav-actions">
-          <button aria-label="Search" className="nav-icon">
-            &#9906;
-          </button>
-
-          <button aria-label="Shopping bag" className="nav-icon bag-icon">
-            ♧
-          </button>
-        </div>
-
-      </header>
+<Navbar />
 
 
 {/* =====================================
@@ -166,6 +138,15 @@ function App() {
 
 
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/our-story" element={<OurStory />} />
+    </Routes>
   );
 }
 
