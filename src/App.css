@@ -1469,3 +1469,37 @@ body {
   }
 
 }
+
+/* OUR STORY - ANIMAL ART DECORATION */
+
+.hero-animal-decoration {
+  position: absolute;
+  left: -35px;
+  top: 105px;
+  width: 145px;
+  height: 125px;
+  overflow: hidden;
+  opacity: 0.72;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-animal-decoration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  mix-blend-mode: multiply;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 768px) {
+  .hero-animal-decoration {
+    width: 95px;
+    height: 85px;
+    left: -25px;
+    top: 75px;
+    opacity: 0.55;
+  }
+}
