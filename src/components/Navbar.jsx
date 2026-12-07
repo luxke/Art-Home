@@ -22,7 +22,7 @@ function Navbar() {
 
         <Link to="/our-story">Our Story</Link>
 
-        <Link to="/#gallery">Gallery</Link>
+        <Link to="/gallery">Gallery</Link>
 
         <Link to="/#contact">Contact</Link>
       </nav>

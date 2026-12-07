@@ -12,13 +12,6 @@ function OurStory() {
       {/* OUR STORY HERO */}
       <section className="our-story-hero">
 
-        <div className="hero-animal-decoration">
-          <img
-            src="/images/animal-pattern.png"
-            alt=""
-            aria-hidden="true"
-          />
-        </div>
 
         <div className="our-story-hero-content">
 

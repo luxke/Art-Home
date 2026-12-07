@@ -3,6 +3,7 @@ import CollectionsCarousel from "./CollectionsCarousel";
 import { Routes, Route } from 'react-router-dom';
 import Navbar from "./components/Navbar";
 import OurStory from "./pages/OurStory";
+import Gallery from "./pages/Gallery";
 
 function Home() {
   return (
@@ -146,6 +147,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/our-story" element={<OurStory />} />
+      <Route path="/gallery" element={<Gallery />} />
     </Routes>
   );
 }
