@@ -90,12 +90,22 @@ body {
   margin-top: 12px;
 }
 
-/* Navigation links */
 
+/* Navigation links - glass pill */
 .nav-links {
   display: flex;
   align-items: center;
   gap: 35px;
+
+  padding: 16px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
 .nav-links a {
@@ -126,25 +136,19 @@ body {
   margin-left: 3px;
 }
 
-/* Search and shopping bag */
+/* Sticky navigation state */
+.navbar.nav-sticky .nav-links {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
+  background: rgba(45, 29, 22, 0.72);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
-.nav-icon {
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.bag-icon {
-  font-size: 24px;
-}
 
 
 /* =====================================
