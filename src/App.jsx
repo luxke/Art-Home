@@ -4,6 +4,8 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from "./components/Navbar";
 import OurStory from "./pages/OurStory";
 import Gallery from "./pages/Gallery";
+import { CartProvider } from "./context/CartContext";
+import { AssistantProvider } from "./context/AssistantContext";
 
 function Home() {
   return (
@@ -144,11 +146,15 @@ function Home() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/our-story" element={<OurStory />} />
-      <Route path="/gallery" element={<Gallery />} />
-    </Routes>
+    <CartProvider>
+      <AssistantProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/our-story" element={<OurStory />} />
+          <Route path="/gallery" element={<Gallery />} />
+        </Routes>
+      </AssistantProvider>
+    </CartProvider>
   );
 }
 

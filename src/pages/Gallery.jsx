@@ -1,6 +1,7 @@
-
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Navbar from "../components/Navbar";
+import { useCart } from "../context/CartContext";
+import { useAssistant } from "../context/AssistantContext";
 
 const products = [
   {
@@ -56,7 +57,11 @@ const categoryNames = [
   "Belts",
 ];
 
+
+
 function ProductCard({ product, addToCart }) {
+  const { openAssistant } = useAssistant();
+
   return (
     <article className="product-card">
 
@@ -72,22 +77,60 @@ function ProductCard({ product, addToCart }) {
         </p>
 
         <div className="product-purchase">
+
           <p className="product-price">
             Price to be added
           </p>
+
+          <div className="product-actions">
 
           <button
             className="add-to-cart-btn"
             onClick={() => addToCart(product)}
           >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="15"
+              height="15"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+            </svg>
             Add to Cart
           </button>
+
+            <button
+              className="ask-ai-btn"
+              onClick={() => openAssistant(product)}
+            >
+              <svg viewBox="0 0 24 24"
+               fill="none" 
+               stroke="currentColor"
+              strokeWidth="1.8" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+              width="15" height="15">
+              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+</svg>
+              Ask AI
+            </button>
+
+          </div>
+
         </div>
       </div>
 
     </article>
   );
 }
+
+
 
 function CategoryCarousel({ title, categoryProducts, addToCart }) {
   const viewportRef = useRef(null);
@@ -218,7 +261,8 @@ function CategoryCarousel({ title, categoryProducts, addToCart }) {
 
 function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All Products");
-  const [cart, setCart] = useState([]);
+
+  const { addToCart } = useCart();
 
   const sectionRefs = useRef({});
 
@@ -231,10 +275,6 @@ function Gallery() {
           : products.filter((product) => product.category === name),
     }));
   }, []);
-
-  const addToCart = (product) => {
-    setCart((previousCart) => [...previousCart, product]);
-  };
 
   // Automatically update the active category during scrolling
   useEffect(() => {
